@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delgado & Delgado | Sistema</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+
+    <header class="barra-superior">
+        <h2>⚖ DELGADO & DELGADO</h2>
+        <div>
+            <span id="usuarioActivo"></span>
+            <button onclick="cerrarSesion()">Salir</button>
+        </div>
+    </header>
+
+    <aside class="menu-lateral">
+        <button onclick="mostrarInicio()">⌂ Inicio</button>
+        <button onclick="mostrarExpedientes()">▣ Expedientes</button>
+        <button onclick="mostrarReportes()">▤ Reportes</button>
+
+        <hr>
+        <p>Configuración</p>
+
+        <button onclick="mostrarCatalogo('aseguradoras')">Aseguradoras</button>
+        <button onclick="mostrarCatalogo('abogados')">Abogados</button>
+        <button onclick="mostrarCatalogo('tipos-caso')">Tipos de casos</button>
+        <button onclick="mostrarCatalogo('juzgados')">Juzgados</button>
+    </aside>
+
+    <main class="contenido" id="contenido">
+    </main>
+
+    <script src="/static/sistema.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* Configuracion general */
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --azul-marino: #14283f;
+    --dorado: #b79551;
+    --gris: #64748b;
+    --fondo: #f3f5f8;
+    --blanco: #ffffff;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--azul-marino);
+}
+
+/* Pantalla de inicio de sesion */
+
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #14283f, #294766);
+}
+
+.login-card {
+    width: 430px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px #00000030;
+    text-align: center;
+    border-top: 6px solid var(--dorado);
+}
+
+.logo {
+    font-size: 65px;
+    color: var(--dorado);
+}
+
+.login-card h1 {
+    font-size: 23px;
+    margin-bottom: 5px;
+    color: var(--azul-marino);
+}
+
+.subtitulo {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gris);
+}
+
+.login-card hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+.login-card h2 {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.login-card label {
+    display: block;
+    text-align: left;
+    margin: 18px 0 8px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    outline: 2px solid var(--dorado);
+    border-color: var(--dorado);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: var(--azul-marino);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-card button:hover {
+    background: #294766;
+}
+
+#mensaje {
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.login-card footer {
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* Barra superior */
+
+.barra-superior {
+    height: 65px;
+    background: var(--azul-marino);
+    border-bottom: 3px solid var(--dorado);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    color: white;
+}
+
+.barra-superior h2 {
+    color: var(--dorado);
+    font-size: 20px;
+}
+
+.barra-superior button {
+    background: transparent;
+    border: 1px solid var(--dorado);
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin-left: 20px;
+    padding: 8px 15px;
+}
+
+.barra-superior button:hover {
+    background: var(--dorado);
+    color: var(--azul-marino);
+}
+
+/* Menu lateral */
+
+.menu-lateral {
+    position: fixed;
+    top: 65px;
+    bottom: 0;
+    left: 0;
+    width: 220px;
+    background: var(--azul-marino);
+    padding: 15px 0;
+    overflow-y: auto;
+}
+
+.menu-lateral button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 16px 20px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-lateral button:hover,
+.menu-lateral button.activo {
+    background: var(--dorado);
+    color: var(--azul-marino);
+}
+
+.menu-lateral p {
+    padding-left: 20px;
+    color: var(--dorado);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.menu-lateral hr {
+    border: none;
+    border-top: 1px solid #ffffff25;
+}
+
+/* Contenido principal */
+
+.contenido {
+    margin-left: 220px;
+    padding: 35px;
+}
+
+.contenido h1 {
+    font-size: 32px;
+    font-weight: normal;
+    color: var(--azul-marino);
+}
+
+/* Tarjetas de contadores */
+
+.contadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.contador {
+    padding: 25px;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+.contador h2 {
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+.pendientes {
+    background: var(--dorado);
+    color: var(--azul-marino);
+}
+
+.en-curso {
+    background: var(--azul-marino);
+}
+
+.cerrados {
+    background: var(--gris);
+}
+
+/* Tablas */
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 12px #00000008;
+}
+
+.tabla th, .tabla td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla th {
+    background: var(--azul-marino);
+    color: white;
+}
+
+.tabla tr:hover td {
+    background: #f9f5eb;
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 800px) {
+    .menu-lateral {
+        width: 150px;
+    }
+
+    .contenido {
+        margin-left: 150px;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .contadores {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Formularios, filtros y tarjetas del sistema */
+.encabezado-modulo { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.boton-principal,.boton-secundario { padding:12px 18px; border-radius:6px; cursor:pointer; font-size:14px; border:1px solid var(--azul-marino); }
+.boton-principal { background:var(--azul-marino); color:white; }
+.boton-principal:hover { background:#294766; }
+.boton-principal:disabled { opacity:.6; cursor:wait; }
+.boton-secundario { background:white; color:var(--azul-marino); }
+.filtros { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.filtros input,.filtros select,.campos-formulario input,.campos-formulario select { padding:11px; border:1px solid #cbd5e1; border-radius:5px; background:white; color:var(--azul-marino); font-size:14px; }
+.filtros input { flex:1; min-width:220px; }
+.tarjetas-expedientes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+.tarjeta-expediente { background:white; padding:20px; border-radius:8px; border-left:4px solid var(--dorado); box-shadow:0 4px 12px #0000000d; overflow-wrap:anywhere; }
+.tarjeta-expediente small { color:var(--gris); }
+.tarjeta-expediente h3 { margin:12px 0; }
+.tarjeta-expediente p { font-size:14px; margin:8px 0; }
+.tarjeta-expediente strong { display:inline-block; padding:6px 10px; background:#eee8da; border-radius:5px; }
+.tabla-scroll { overflow-x:auto; margin-bottom:24px; }
+dialog { border:0; border-top:5px solid var(--dorado); border-radius:10px; padding:26px; width:min(680px,92vw); max-height:90vh; overflow:auto; color:var(--azul-marino); }
+dialog::backdrop { background:#14283f99; }
+.campos-formulario { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.campos-formulario label { display:flex; flex-direction:column; gap:7px; font-size:14px; }
+.acciones { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
+.aviso-error { color:#b91c1c; }
+@media(max-width:600px) { .campos-formulario { grid-template-columns:1fr; } }

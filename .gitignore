@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+venv/
+__pycache__/
+*.pyc
+*.mwb.bak
+*.log
+*.pdf
+*.docx
+Evidencias/
+02_Backup_Base_Datos.sql

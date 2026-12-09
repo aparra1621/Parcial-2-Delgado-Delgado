@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delgado & Delgado | Login</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+
+        <div class="logo">⚖</div>
+
+        <h1>DELGADO & DELGADO</h1>
+        <p class="subtitulo">FIRMA DE ABOGADOS</p>
+
+        <hr>
+
+        <h2>Ingresar a cuenta</h2>
+
+        <form id="formLogin">
+
+            <label>Usuario</label>
+            <input type="text" id="usuario"
+                   placeholder="Ingrese su usuario" required>
+
+            <label>Contraseña</label>
+            <input type="password" id="contrasena"
+                   placeholder="Ingrese su contraseña" required>
+
+            <button type="submit">INGRESAR A CUENTA</button>
+
+            <p id="mensaje"></p>
+
+        </form>
+
+        <footer>Sistema de Gestión de Expedientes</footer>
+
+    </div>
+
+    <script>
+        document.getElementById("formLogin")
+        .addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const mensaje = document.getElementById("mensaje");
+
+            try {
+                const respuesta = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        usuario: document.getElementById("usuario").value,
+                        contrasena: document.getElementById("contrasena").value
+                    })
+                });
+
+                const datos = await respuesta.json();
+
+                if (respuesta.ok) {
+                    window.location.href = "/sistema";
+                } else {
+                    mensaje.textContent = datos.error;
+                }
+
+            } catch (error) {
+                mensaje.textContent = "Error de conexión con el servidor";
+            }
+        });
+    </script>
+
+</body>
+</html>
